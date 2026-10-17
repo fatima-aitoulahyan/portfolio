@@ -15,6 +15,7 @@ export interface Project {
   github?: string;
   longDescription: { fr: string; en: string };
   video?: string;
+  demo?: string;
   problem?: { fr: string; en: string };
   role?: { fr: string; en: string };
   challenge?: { fr: string; en: string };
@@ -175,6 +176,7 @@ export const PROJECTS: Project[] = [
     date: 'Juin 2026 - Août 2026',
     stack: ['Flutter', 'React.js', 'Django REST', 'Celery', 'Python', 'PostgreSQL', 'Git'],
     video: 'assets/videos/TPEmobile.mp4',
+    demo: 'https://tpe.stage.enset.top/',
     activeImageIndex: 0,
     github: 'https://github.com/fatima-aitoulahyan/tpe-manager-mobile',
     longDescription: {
