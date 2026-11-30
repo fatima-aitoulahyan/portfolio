@@ -114,7 +114,7 @@ export const PROJECTS: Project[] = [
     },
     date: 'Juin 2026 - Août 2026',
     stack: ['Spring Boot', 'FastAPI', 'Python', 'PostgreSQL', 'pgvector', 'n8n', 'Docker', 'Angular', 'Flutter', 'Git'],
-    video: 'assets/videos/demoSIOP.mp4',
+    video: 'https://www.youtube.com/embed/D8e85QiVK34',
     github: 'https://github.com/fatima-aitoulahyan/SIOP-Web',
     longDescription: {
       fr: 'Développement de la plateforme SPELEV Intelligent Operations Platform (SIOP) pour la gestion de la maintenance des ascenseurs, implémentant des arbres d\'équipements dynamiques, des bons de travail, la planification de calendrier, des systèmes de notification, un backend Java Spring Boot, un frontend Angular et des configurations de déploiement Dokploy.',

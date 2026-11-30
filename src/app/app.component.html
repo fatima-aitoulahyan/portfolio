@@ -135,7 +135,23 @@
                 <div *ngFor="let project of projects" class="project-card">
                     <div class="project-card__media">
                         <ng-container *ngIf="project.video; else imgBlock">
-                            <iframe class="project-card__video" [src]="getSafeVideoUrl(project.video)" allowfullscreen></iframe>
+                            <iframe
+                                    *ngIf="isYoutubeVideo(project.video); else localCardVideo"
+                                    class="project-card__video"
+                                    [src]="getSafeVideoUrl(project.video)"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                    allowfullscreen>
+                            </iframe>
+
+                            <ng-template #localCardVideo>
+                                <video
+                                        class="project-card__video"
+                                        [class.is-app-video]="project.id === 'TPE-02' || project.id === 'AGRI-03'"
+                                        [src]="project.video"
+                                        controls
+                                        preload="metadata">
+                                </video>
+                            </ng-template>
                         </ng-container>
                         <ng-template #imgBlock>
                             <ng-container *ngIf="project.images && project.images.length > 0; else defaultImg">
@@ -381,7 +397,20 @@
 
             <div class="modal-body-scroll">
                 <div *ngIf="selectedProject.video" class="modal-video">
-                    <iframe [src]="getSafeVideoUrl(selectedProject.video)" allowfullscreen></iframe>
+                    <iframe
+                            *ngIf="isYoutubeVideo(selectedProject.video); else localModalVideo"
+                            [src]="getSafeVideoUrl(selectedProject.video)"
+                            allowfullscreen>
+                    </iframe>
+
+                    <ng-template #localModalVideo>
+                        <video
+                                [src]="selectedProject.video"
+                                controls
+                                preload="metadata"
+                                style="width: 100%; height: 100%; display: block;">
+                        </video>
+                    </ng-template>
                 </div>
                 <div *ngIf="selectedProject.images && selectedProject.images.length > 0" class="modal-media-full">
                     <img [src]="selectedProject.images[0]" [alt]="selectedProject.title" class="clickable-image" (click)="openLightbox(selectedProject.images[0])" style="width:100%; height:100%; object-fit:cover;" />

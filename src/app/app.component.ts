@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser'; // 1. Importer ici
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import {
   TRANSLATIONS,
   PROJECTS,
@@ -24,6 +24,8 @@ export class AppComponent {
   selectedProject: Project | null = null;
   lightboxImage: string | null = null;
 
+  private videoUrlCache = new Map<string, SafeResourceUrl>();
+
   translations = TRANSLATIONS;
   projects = PROJECTS;
   skillGroups = SKILL_GROUPS;
@@ -32,6 +34,7 @@ export class AppComponent {
   experiences = EXPERIENCES;
 
   constructor(private sanitizer: DomSanitizer) {}
+
   scrollToSection(id: string): void {
     const element = document.getElementById(id);
 
@@ -45,8 +48,6 @@ export class AppComponent {
     }
   }
 
-
-  // Génération automatique et dynamique de TOUTES vos compétences avec icônes et couleurs par domaine
   get techStackList() {
     const getDetails = (skill: string, groupTitle: string) => {
       let icon = '';
@@ -78,7 +79,7 @@ export class AppComponent {
         'TensorFlow': 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tensorflow/tensorflow-original.svg',
         'PyTorch': 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pytorch/pytorch-original.svg',
         'OpenCV': 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/opencv/opencv-original.svg',
-        'YOLO': 'https://raw.githubusercontent.com/ultralytics/assets/main/logo/Ultralytics_Logomark_Original.svg', // Exemple ou icône personnalisée
+        'YOLO': 'https://raw.githubusercontent.com/ultralytics/assets/main/logo/Ultralytics_Logomark_Original.svg',
 
         // Bases de données & DevOps
         'Docker': 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg',
@@ -114,22 +115,49 @@ export class AppComponent {
     });
 
     return list;
-  }  // Première moitié des compétences pour la ligne 1
+  }
+
   get row1List() {
     const all = this.techStackList;
     return all.slice(0, Math.ceil(all.length / 2));
   }
 
-  // Seconde moitié des compétences pour la ligne 2
   get row2List() {
     const all = this.techStackList;
     return all.slice(Math.ceil(all.length / 2));
   }
 
-  // 3. Ajouter cette méthode pour sécuriser l'URL de la vidéo
-  getSafeVideoUrl(url: string | undefined): SafeResourceUrl {
+  isYoutubeVideo(url: string | undefined): boolean {
+    if (!url) return false;
+    return (
+        url.includes('youtube.com/embed/') ||
+        url.includes('youtube-nocookie.com/embed/') ||
+        url.includes('youtube.com/watch') ||
+        url.includes('youtu.be/')
+    );
+  }
+
+  getSafeVideoUrl(url: string | undefined): SafeResourceUrl | '' {
     if (!url) return '';
-    return this.sanitizer.bypassSecurityTrustResourceUrl(url);
+
+    if (this.videoUrlCache.has(url)) {
+      return this.videoUrlCache.get(url)!;
+    }
+
+    let finalUrl = url.trim();
+
+    if (this.isYoutubeVideo(finalUrl) && !finalUrl.includes('/embed/')) {
+      const shortMatch = finalUrl.match(/youtu\.be\/([^?&]+)/);
+      const watchMatch = finalUrl.match(/[?&]v=([^?&]+)/);
+      const id = watchMatch?.[1] || shortMatch?.[1];
+      if (id) {
+        finalUrl = `https://www.youtube.com/embed/${id}?rel=0`;
+      }
+    }
+
+    const safeUrl = this.sanitizer.bypassSecurityTrustResourceUrl(finalUrl);
+    this.videoUrlCache.set(url, safeUrl);
+    return safeUrl;
   }
 
   get t() {
