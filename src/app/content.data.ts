@@ -164,7 +164,7 @@ export const PROJECTS: Project[] = [
     },
     date: 'Juin 2026 - Août 2026',
     stack: ['Flutter', 'React.js', 'Django REST', 'Celery', 'Python', 'PostgreSQL', 'Git'],
-    video: 'assets/videos/TPEmobile.mp4',
+    video: 'https://youtu.be/cXW6XMvSMpc',
     demo: 'https://tpe.stage.enset.top/',
     activeImageIndex: 0,
     github: 'https://github.com/fatima-aitoulahyan/tpe-manager-mobile',
@@ -218,7 +218,7 @@ export const PROJECTS: Project[] = [
     },
     date: 'Oct 2025 - Mar 2026',
     stack: ['Flutter', 'Django REST Framework', 'TensorFlow', 'MobileNetV2', 'MongoDB', 'Gemini API', 'OpenWeather API', 'Firebase'],
-    video: 'assets/videos/SmartAgri.mp4',
+    video: 'https://youtube.com/shorts/wdZMJn3e-Ak?feature=share',
     activeImageIndex: 0,
     github: 'https://github.com/fatima-aitoulahyan/smart-agri-app-frontend',
     longDescription: {
