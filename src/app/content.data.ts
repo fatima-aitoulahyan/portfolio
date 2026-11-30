@@ -164,7 +164,7 @@ export const PROJECTS: Project[] = [
     },
     date: 'Juin 2026 - Août 2026',
     stack: ['Flutter', 'React.js', 'Django REST', 'Celery', 'Python', 'PostgreSQL', 'Git'],
-    video: 'https://youtu.be/cXW6XMvSMpc',
+    video: 'https://youtu.be/vRbWATSof_s',
     demo: 'https://tpe.stage.enset.top/',
     activeImageIndex: 0,
     github: 'https://github.com/fatima-aitoulahyan/tpe-manager-mobile',
