@@ -127,12 +127,15 @@ export class AppComponent {
     return all.slice(Math.ceil(all.length / 2));
   }
 
+
+
   isYoutubeVideo(url: string | undefined): boolean {
     if (!url) return false;
     return (
         url.includes('youtube.com/embed/') ||
         url.includes('youtube-nocookie.com/embed/') ||
         url.includes('youtube.com/watch') ||
+        url.includes('youtube.com/shorts/') ||
         url.includes('youtu.be/')
     );
   }
@@ -147,9 +150,10 @@ export class AppComponent {
     let finalUrl = url.trim();
 
     if (this.isYoutubeVideo(finalUrl) && !finalUrl.includes('/embed/')) {
-      const shortMatch = finalUrl.match(/youtu\.be\/([^?&]+)/);
+      const shortsMatch = finalUrl.match(/youtube\.com\/shorts\/([^?&/]+)/);
+      const shortMatch = finalUrl.match(/youtu\.be\/([^?&/]+)/);
       const watchMatch = finalUrl.match(/[?&]v=([^?&]+)/);
-      const id = watchMatch?.[1] || shortMatch?.[1];
+      const id = shortsMatch?.[1] || watchMatch?.[1] || shortMatch?.[1];
       if (id) {
         finalUrl = `https://www.youtube.com/embed/${id}?rel=0`;
       }

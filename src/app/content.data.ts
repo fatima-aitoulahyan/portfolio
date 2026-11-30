@@ -218,7 +218,7 @@ export const PROJECTS: Project[] = [
     },
     date: 'Oct 2025 - Mar 2026',
     stack: ['Flutter', 'Django REST Framework', 'TensorFlow', 'MobileNetV2', 'MongoDB', 'Gemini API', 'OpenWeather API', 'Firebase'],
-    video: 'https://youtube.com/shorts/wdZMJn3e-Ak?feature=share',
+    video: 'https://youtube.com/shorts/NIZBT1reTEY',
     activeImageIndex: 0,
     github: 'https://github.com/fatima-aitoulahyan/smart-agri-app-frontend',
     longDescription: {
